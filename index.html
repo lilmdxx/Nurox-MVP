@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Nurox MVP</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="style.css" />
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="top-bar">
+      <div class="logo">Nurox<span class="dot">•</span>MVP</div>
+      <nav class="nav">
+        <button class="nav-btn active" data-view="dashboard">Dashboard</button>
+        <button class="nav-btn" data-view="morning">Start of Day</button>
+        <button class="nav-btn" data-view="during">During Trading</button>
+        <button class="nav-btn" data-view="end">End of Day</button>
+      </nav>
+    </header>
+
+    <main>
+      <!-- DASHBOARD VIEW -->
+      <section id="view-dashboard" class="view active">
+        <h1>Performance Dashboard</h1>
+        <div class="grid">
+          <div class="card kpi">
+            <h2>Neural Performance Snapshot</h2>
+            <div class="kpi-row">
+              <div>
+                <div class="kpi-label">Avg Emotional Alpha</div>
+                <div id="kpi-alpha" class="kpi-value">–</div>
+              </div>
+              <div>
+                <div class="kpi-label">Discipline (OADS)</div>
+                <div id="kpi-oads" class="kpi-value">–</div>
+              </div>
+              <div>
+                <div class="kpi-label">Trades Logged</div>
+                <div id="kpi-trades" class="kpi-value">0</div>
+              </div>
+            </div>
+            <p class="kpi-sub">
+              These scores ignore profit/loss and focus on your <strong>process & mindset</strong>.
+            </p>
+          </div>
+
+          <div class="card">
+            <h2>Emotional Pattern Highlights</h2>
+            <ul id="pattern-list" class="list"></ul>
+          </div>
+
+          <div class="card">
+            <h2>Recent Sessions</h2>
+            <div id="session-list" class="session-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- MORNING VIEW -->
+      <section id="view-morning" class="view">
+        <h1>Start of Day – Intention Lock-In</h1>
+
+        <div class="card">
+          <h2 id="greeting"></h2>
+          <p class="sub">
+            Set your <strong>intention</strong> and lock the door to randomness.<br />
+            This becomes your evening accountability mirror.
+          </p>
+
+          <form id="intention-form" class="form">
+            <label>
+              Mood (1–10)
+              <input type="range" id="mood-slider" min="1" max="10" value="6" />
+              <span id="mood-value">6</span>
+            </label>
+
+            <label>
+              Intention for today
+              <textarea id="intention-text" rows="3" placeholder="Example: I will trade my plan, not my emotions."></textarea>
+            </label>
+
+            <button type="submit" class="primary-btn">Lock Intention</button>
+
+            <div id="intention-status" class="status-bar"></div>
+          </form>
+
+          <div id="ai-morning-support" class="ai-box hidden"></div>
+        </div>
+      </section>
+
+      <!-- DURING TRADING VIEW -->
+      <section id="view-during" class="view">
+        <h1>During Trading – Shadow Play & Drift Monitor</h1>
+
+        <div class="grid">
+          <div class="card">
+            <h2>Shadow Play (Pre-Trade)</h2>
+            <form id="shadow-form" class="form">
+              <label>
+                Pair / Instrument
+                <input id="shadow-pair" placeholder="EUR/USD, NAS100, XAUUSD..." />
+              </label>
+              <label>
+                Setup name / idea
+                <input id="shadow-setup" placeholder="London kill zone liquidity sweep..." />
+              </label>
+              <label>
+                How do you feel right now?
+                <textarea id="shadow-feeling" rows="2" placeholder="Example: Slightly anxious after yesterday’s loss..."></textarea>
+              </label>
+              <label>
+                Any external pressure?
+                <textarea id="shadow-pressure" rows="2" placeholder="Bills, family, challenge, social media, etc."></textarea>
+              </label>
+              <label>
+                Reminder to enter with optimal mindset
+                <textarea id="shadow-reminder" rows="2" placeholder="Example: One trade can’t make my month, but it can ruin it."></textarea>
+              </label>
+              <button type="submit" class="primary-btn">Save Pre-Trade Shadow</button>
+              <div id="shadow-status" class="status-bar"></div>
+            </form>
+
+            <div id="ai-shadow-support" class="ai-box hidden"></div>
+          </div>
+
+          <div class="card">
+            <h2>Live Trade State</h2>
+            <form id="trade-live-form" class="form">
+              <label>
+                Trade ID / Label
+                <input id="live-trade-id" placeholder="EU LOKZ short #1" />
+              </label>
+              <label>
+                Mood at Entry (1–10)
+                <input type="number" id="live-mood-entry" min="1" max="10" value="7" />
+              </label>
+              <label>
+                Current Mood (1–10)
+                <input type="number" id="live-mood-current" min="1" max="10" value="7" />
+              </label>
+              <label>
+                Impulse Actions (TP/SL edits, scaling in)
+                <input type="number" id="live-impulses" min="0" value="0" />
+              </label>
+              <label>
+                Minutes in Trade
+                <input type="number" id="live-minutes" min="1" value="5" />
+              </label>
+              <button type="button" id="update-cds-btn" class="secondary-btn">
+                Update Cognitive Drift
+              </button>
+            </form>
+
+            <div class="cds-panel">
+              <div class="cds-label">Cognitive Drift Meter</div>
+              <div class="cds-bar">
+                <div id="cds-fill" class="cds-fill"></div>
+              </div>
+              <div id="cds-status" class="cds-status">Waiting for data...</div>
+            </div>
+
+            <button id="panic-btn" class="panic-btn">SOS – Panic / Tilt</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- END OF DAY VIEW -->
+      <section id="view-end" class="view">
+        <h1>End of Day – Process Review</h1>
+
+        <div class="grid">
+          <div class="card">
+            <h2>Post-Trade Review</h2>
+            <form id="posttrade-form" class="form">
+              <label>
+                Trade Label
+                <input id="post-trade-label" placeholder="EU LOKZ short #1" />
+              </label>
+
+              <label>
+                Result
+                <select id="post-trade-result">
+                  <option value="win">Win</option>
+                  <option value="loss">Loss</option>
+                  <option value="breakeven">Breakeven</option>
+                </select>
+              </label>
+
+              <fieldset class="checklist">
+                <legend>Process Checklist (Outcome-Agnostic Discipline)</legend>
+                <label><input type="checkbox" class="chk-rule" value="plan_followed" /> Followed my written plan</label>
+                <label><input type="checkbox" class="chk-rule" value="no_overrisk" /> Respected risk rules</label>
+                <label><input type="checkbox" class="chk-rule" value="no_revenge" /> No revenge entries</label>
+                <label><input type="checkbox" class="chk-rule" value="journaled" /> Journaled within 15 mins</label>
+              </fieldset>
+
+              <label>
+                Key lesson from this trade
+                <textarea id="post-trade-lesson" rows="2" placeholder="Example: My best exits come when I decide them before entry."></textarea>
+              </label>
+
+              <button type="submit" class="primary-btn">Save Trade Review</button>
+              <div id="posttrade-status" class="status-bar"></div>
+            </form>
+          </div>
+
+          <div class="card">
+            <h2>Trading Bible (Last 5 Lessons)</h2>
+            <ul id="bible-list" class="list"></ul>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- PANIC OVERLAY -->
+  <div id="panic-overlay" class="panic-overlay hidden">
+    <div class="panic-inner">
+      <h1>Step Away From The Market</h1>
+      <p>
+        Your nervous system is in a <strong>fight or flight</strong> loop.<br />
+        Nurox recommends a minimum <strong>4h reset</strong> before placing another trade.
+      </p>
+      <ol>
+        <li>Close charts and platforms</li>
+        <li>Hydrate + walk for 10 minutes</li>
+        <li>Re-read your last 3 trading bible lessons</li>
+      </ol>
+      <button id="panic-close" class="primary-btn">I Understand – I’ll Reset</button>
+    </div>
+  </div>
+</body>
+</html>
